@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist ข้อกำหนดรวม · ระบบเตรียมฝึกงานและสหกิจศึกษา ICT</title>
+<meta name="description" content="Checklist 34 ข้อจาก SPEC_MERGED_REQUIREMENTS แยกตาม Phase ติ๊กและบันทึกได้">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bar-top">
+      <div>
+        <h1>Checklist ข้อกำหนดรวม (Spec ณัชชา + เอกสารทีม)</h1>
+        <p>ระบบบริหารจัดการรายวิชาเตรียมฝึกงานและสหกิจศึกษา · คณะ ICT มหาวิทยาลัยพะเยา · อ้างอิง SPEC_MERGED_REQUIREMENTS.md (11 ธ.ค. 2569)</p>
+      </div>
+      <div class="btns">
+        <button id="theme" type="button">สลับธีม</button>
+        <button id="export" type="button">Export</button>
+        <label><input id="import" type="file" accept="application/json" hidden><span role="button" tabindex="0" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)">Import</span></label>
+        <button id="print" type="button">พิมพ์</button>
+        <button id="reset" type="button">ล้างทั้งหมด</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="progress" aria-label="ความคืบหน้า">
+    <div class="row"><span>ติ๊กแล้ว</span><span id="pct"></span></div>
+    <div class="track"><div class="fill"></div></div>
+    <div id="stats" class="stats"></div>
+  </section>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="ค้นหา เช่น CV, BR-21, OI-20, NDA">
+    <label><input id="hideDone" type="checkbox"> ซ่อนที่ติ๊กแล้ว</label>
+  </div>
+
+  <main id="list"></main>
+
+  <h2>จุดขัดกับกติกาเดิมที่ต้องตัดสิน (§6)</h2>
+  <div class="tablewrap">
+    <table id="conflicts">
+      <thead><tr><th>#</th><th>ข้อ</th><th>กติกาเดิม</th><th>ข้อจาก spec ณัชชา</th><th>ผลกระทบ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>หมายเหตุ</h2>
+  <p style="color:var(--muted);font-size:13px">
+    เลข OI ในแผน Phase ของณัชชา (OI-01..03) ชนกับ 04_OPEN_ISSUES จึงเสนอใช้ <b>OI-20, OI-21, OI-22</b> แทน ·
+    การติ๊กและบันทึกเก็บในเบราว์เซอร์ของคุณเท่านั้น ใช้ Export/Import เพื่อย้ายเครื่องหรือส่งต่อทีม
+  </p>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
