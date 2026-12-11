@@ -1,8 +1,8 @@
 (function () {
   var STORE = "prepcoop-checklist-v1";
-  var LABEL = { ok: "✅ มีแล้ว", part: "🟡 บางส่วน", new: "🆕 ยังไม่มี", decide: "🔴 รอเคาะ", hold: "⏸ พักไว้" };
+  var LABEL = { ok: "✅ มีแล้ว", part: "🟡 บางส่วน", todo: "⬜ รอพัฒนา", new: "🆕 เสนอใหม่", decide: "🔴 รอเคาะ", hold: "⏸ พักไว้" };
   var state = { done: {}, notes: {} };
-  var filter = { status: null, q: "", hideDone: false };
+  var filter = { status: null, src: "", q: "", hideDone: false };
 
   try { var raw = localStorage.getItem(STORE); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
@@ -12,6 +12,7 @@
 
   function matches(it) {
     if (filter.status && it.status !== filter.status) return false;
+    if (filter.src && it.src !== filter.src) return false;
     if (filter.hideDone && state.done[it.id]) return false;
     if (filter.q) {
       var hay = (it.title + " " + (it.refs || "") + " " + (it.note || "") + " " + (it.newCode || "") + " " + it.cat).toLowerCase();
@@ -21,6 +22,7 @@
   }
 
   function renderStats() {
+    $("#total").textContent = ITEMS.length;
     var total = ITEMS.length, done = ITEMS.filter(function (i) { return state.done[i.id]; }).length;
     var pct = Math.round((done / total) * 100);
     $("#pct").textContent = done + " / " + total + " (" + pct + "%)";
@@ -59,6 +61,7 @@
         body.appendChild(el("span", "t", it.id + ". " + it.title));
         var meta = el("div", "meta");
         meta.appendChild(el("span", "tag s-" + it.status, LABEL[it.status]));
+        meta.appendChild(el("span", "src src-" + it.src, SOURCES[it.src]));
         meta.appendChild(el("span", "", it.cat));
         if (it.newCode) meta.appendChild(el("span", "code", "เสนอ: " + it.newCode));
         if (it.refs && it.refs !== "—") meta.appendChild(el("span", "code", it.refs));
@@ -88,6 +91,12 @@
   function render() { renderStats(); renderList(); }
 
   $("#q").oninput = function (e) { filter.q = e.target.value; renderList(); };
+  var srcSel = $("#src");
+  Object.keys(SOURCES).forEach(function (k) {
+    var n = ITEMS.filter(function (i) { return i.src === k; }).length;
+    var o = el("option", "", SOURCES[k] + " (" + n + ")"); o.value = k; srcSel.appendChild(o);
+  });
+  srcSel.onchange = function (e) { filter.src = e.target.value; renderList(); };
   $("#hideDone").onchange = function (e) { filter.hideDone = e.target.checked; renderList(); };
   $("#reset").onclick = function () {
     if (confirm("ล้างการติ๊กและบันทึกทั้งหมด?")) { state = { done: {}, notes: {} }; save(); render(); }
